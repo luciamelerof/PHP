@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<biblioteca>
+    <libro codigo="L01">
+        <titulo>Al este del Edén</titulo>
+        <autor>John Steinbeck</autor>
+    </libro>
+    <libro codigo="L02">
+        <titulo>Seda</titulo>
+        <autor>Alessandro Baricco</autor>
+    </libro>
+</biblioteca>
