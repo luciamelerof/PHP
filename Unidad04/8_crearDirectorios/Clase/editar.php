@@ -1,0 +1,75 @@
+<?php
+$ruta = __DIR__ . '/biblioteca/xml/libros.xml';
+$xml = simplexml_load_file($ruta);
+
+if ($xml === false) {
+    exit('No se ha podido abrir el fichero');
+}
+
+// Variable que paso de catalogo a editar.php
+// Post cuando vengo del FORM de abajo, y post de cuando vengo de editar.php
+$codigoRecibido = $_POST['codigoOriginal'] ?? $_GET['codigo'] ?? '';
+$tituloRecibido = $_POST['tituloOriginal'] ?? $_GET['titulo'] ?? '';
+$autorRecibido = $_POST['autorOriginal'] ?? $_GET['autor'] ?? '';
+
+if (!is_string($codigoRecibido) || $codigoRecibido === '') {
+    exit('No hay ningún libro con ese código');
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // tituloActualizar y autorActualizar = name del form de las variables
+    $tituloRecibido = $_POST['tituloActualizar'] ?? '';
+    $autorRecibido = $_POST['autorActualizar'] ?? '';
+
+    if ($tituloRecibido === '' || $autorRecibido === '') {
+        exit('El título o el autor no pueden estar vacíos');
+    } else {
+        $libroEncontrado = null;
+        foreach ($xml->libro as $libro) {
+            if ((string)$libro['codigo'] ===  $codigoRecibido) {
+                $libroEncontrado = $libro;
+                break;
+            }
+        }
+
+        if ($libroEncontrado === null) {
+            exit('No hay ningún libro con ese código');
+        }
+
+        $libroEncontrado->titulo = $tituloRecibido;
+        $libroEncontrado->autor = $autorRecibido;
+        
+        if($xml->asXML($ruta) === false) {
+            exit('No se ha podido guardar el libro');
+        } 
+
+        header('Location: catalogo.php');
+        exit;
+    }
+}
+
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar</title>
+</head>
+
+<body>
+    <h1>Editar libro</h1>
+    <form action="" method="post">
+        <p>Código: <input type="text" id="codigoActualizar" name="codigoActualizar" value="<?= htmlspecialchars($codigoRecibido, ENT_QUOTES, 'UTF-8')  ?>"></p>
+        <p>Título: <input type="text" id="tituloActualizar" name="tituloActualizar" value="<?= htmlspecialchars($tituloRecibido, ENT_QUOTES, 'UTF-8')  ?>"></p>
+        <p>Autor: <input type="text" id="autorActualizar" name="autorActualizar" value="<?= htmlspecialchars($autorRecibido, ENT_QUOTES, 'UTF-8')  ?>"></p>
+
+        <button type="submit">Guardar</button>
+        <br><br>
+        <a href="catalogo.php">Volver</a>
+    </form>
+</body>
+
+</html>
