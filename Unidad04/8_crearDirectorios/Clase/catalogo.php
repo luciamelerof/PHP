@@ -36,6 +36,7 @@ if ($xml === false) {
                     <th>Título</th>
                     <th>Autor</th>
                     <th>Acción</th>
+                    <th>Borrar</th>
                 </tr>
             </thead>
             <tbody>
@@ -54,8 +55,12 @@ if ($xml === false) {
                             <a href="editar.php?codigo=<?= urlencode($codigo) ?>&titulo=<?= urlencode($titulo) ?>&autor=<?= urlencode($autor) ?>">Editar</a>
 
                             <!-- Borrar siempre por POST -->
-                            <form action="borrar.php" method="post" style="display:inline">
-                                 <input type="hidden" name="codigo" value="<?= escapar($codigo) ?>">
+
+                        </td>
+                        <td>
+                            <form action="borrar_libro.php" method="post">
+                                <input type="hidden" name="codigo"
+                                    value="<?= htmlspecialchars($codigo, ENT_QUOTES, 'UTF-8') ?>">
                                 <button type="submit">Borrar</button>
                             </form>
                         </td>
@@ -65,7 +70,9 @@ if ($xml === false) {
         </table>
     <?php endif; ?>
 
-    <p><a href="crear.php">+ Nuevo libro</a></p>
+    <br>
+
+    <p><a href="./crear_libro.php"> Nuevo libro</a></p>
 </body>
 
 </html>

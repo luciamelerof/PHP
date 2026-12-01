@@ -8,9 +8,9 @@ if ($xml === false) {
 
 // Variable que paso de catalogo a editar.php
 // Post cuando vengo del FORM de abajo, y post de cuando vengo de editar.php
-$codigoRecibido = $_POST['codigoOriginal'] ?? $_GET['codigo'] ?? '';
-$tituloRecibido = $_POST['tituloOriginal'] ?? $_GET['titulo'] ?? '';
-$autorRecibido = $_POST['autorOriginal'] ?? $_GET['autor'] ?? '';
+$codigoRecibido = $_GET['codigo'] ?? '';
+$tituloRecibido = $_GET['titulo'] ?? '';
+$autorRecibido = $_GET['autor'] ?? '';
 
 if (!is_string($codigoRecibido) || $codigoRecibido === '') {
     exit('No hay ningún libro con ese código');
@@ -18,10 +18,11 @@ if (!is_string($codigoRecibido) || $codigoRecibido === '') {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // tituloActualizar y autorActualizar = name del form de las variables
+    $codigoNuevo = $_POST['codigoActualizar'] ?? '';
     $tituloRecibido = $_POST['tituloActualizar'] ?? '';
     $autorRecibido = $_POST['autorActualizar'] ?? '';
 
-    if ($tituloRecibido === '' || $autorRecibido === '') {
+    if ($tituloRecibido === '' || $autorRecibido === '' || $codigoNuevo === '') {
         exit('El título o el autor no pueden estar vacíos');
     } else {
         $libroEncontrado = null;
@@ -32,16 +33,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
+        if ($codigoNuevo !== $codigoRecibido) {
+            foreach ($xml->libro as $libro) {
+                if ((string)$libro['codigo'] === $codigoNuevo) {
+                    exit('Ya existe un libro con ese código');
+                }
+            }
+        }
+
         if ($libroEncontrado === null) {
             exit('No hay ningún libro con ese código');
         }
 
         $libroEncontrado->titulo = $tituloRecibido;
         $libroEncontrado->autor = $autorRecibido;
-        
-        if($xml->asXML($ruta) === false) {
+        $libroEncontrado['codigo'] = $codigoNuevo;
+
+        if ($xml->asXML($ruta) === false) {
             exit('No se ha podido guardar el libro');
-        } 
+        }
 
         header('Location: catalogo.php');
         exit;
