@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <biblioteca>
-    <libro codigo="121">
-        <titulo>f</titulo>
-        <autor>John Steinbeck</autor>
-    </libro>
     
-<libro codigo="L03"><titulo>Guijote</titulo><autor>SANCH</autor></libro></biblioteca>
+    
+<libro codigo="L01"><titulo>Hola</titulo><autor>Hola</autor></libro></biblioteca>

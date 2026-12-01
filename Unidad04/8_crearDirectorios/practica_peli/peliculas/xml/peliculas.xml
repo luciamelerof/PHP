@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<videoteca>
+    <pelicula codigo="P02">
+        <titulo>Campeones</titulo>
+        <director>Jaja</director>
+        <anio>2005</anio>
+    </pelicula>
+    <pelicula codigo="P03">
+        <titulo>ajaj</titulo>
+        <director>ajaja</director>
+        <anio>2002</anio>
+    </pelicula>
+<pelicula codigo="dada"><titulo>adda</titulo><director>dad</director><anio>2020</anio></pelicula></videoteca>

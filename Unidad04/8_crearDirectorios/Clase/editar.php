@@ -1,4 +1,5 @@
 <?php
+// Este está regular, mirarlo mejor en /practica_peli/editar_pelicula.php
 $ruta = __DIR__ . '/biblioteca/xml/libros.xml';
 $xml = simplexml_load_file($ruta);
 

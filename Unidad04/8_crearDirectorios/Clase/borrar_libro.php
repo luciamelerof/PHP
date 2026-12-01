@@ -26,6 +26,7 @@ foreach ($xml->libro as $libro) {
     }
     $i++;
 }
+
 if ($libroEncontrado === null) {
     exit('No se ha encontrado ningún libro');
 }
