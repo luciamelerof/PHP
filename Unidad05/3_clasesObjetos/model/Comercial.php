@@ -25,7 +25,3 @@ class Comercial extends Empleado
         return parent::ingresosMensuales() + $this->getComision();
     }
 }
-
-// Crea un empleado 
-$empleado = new Comercial('hola', 12.2, 125);
-echo $empleado->descripcion();
