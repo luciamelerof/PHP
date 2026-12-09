@@ -1,0 +1,126 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    background-color: #eef3f1;
+    color: #1f2d2a;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+h1 {
+    margin: 0 0 16px;
+    color: #14532d;
+    font-size: 28px;
+}
+
+/* Errores */
+h3 {
+    margin: 0 0 8px;
+    color: #991b1b;
+    font-size: 16px;
+}
+
+ul {
+    margin: 0 0 24px;
+    padding: 14px 14px 14px 34px;
+    background-color: #fdecec;
+    border: 1px solid #f3b4b4;
+    border-radius: 8px;
+    color: #991b1b;
+}
+
+/* Mensaje de éxito */
+body>p {
+    margin: 0 0 24px;
+    padding: 14px;
+    background-color: #dcfce7;
+    border: 1px solid #86d9a3;
+    border-radius: 8px;
+    color: #14532d;
+    font-weight: 600;
+}
+
+/* Formulario */
+form {
+    padding: 28px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(20, 83, 45, 0.12);
+}
+
+form br {
+    display: none;
+}
+
+label,
+legend {
+    display: block;
+    margin-bottom: 6px;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+fieldset {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 10px 12px;
+    background-color: #ffffff;
+    border: 1px solid #b6c5bf;
+    border-radius: 8px;
+    color: inherit;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #15803d;
+    outline: 3px solid #bbe5c9;
+}
+
+input[type="file"] {
+    background-color: #f5f9f7;
+    border-style: dashed;
+    cursor: pointer;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #15803d;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #14532d;
+}
+
+button:focus-visible {
+    outline: 3px solid #bbe5c9;
+}
