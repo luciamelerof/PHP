@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<instituto>
+    <alumno codigo="A01">
+        <nombre>Ana López</nombre>
+        <ciclo>DAW</ciclo>
+        <nota>8</nota>
+    </alumno>
+    <alumno codigo="A02">
+        <nombre>Pablo Ruiz</nombre>
+        <ciclo>SMR</ciclo>
+        <nota>6</nota>
+    </alumno>
+    <alumno codigo="A03">
+        <nombre>Marta Gil</nombre>
+        <ciclo>DAM</ciclo>
+        <nota>9</nota>
+    </alumno>
+</instituto>
